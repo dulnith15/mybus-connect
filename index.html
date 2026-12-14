@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <meta name="description" content="ශ්‍රී ලංකාවේ බස් ගමනාන්ත සහ කාලසටහන් සොයන්න.">
+    <title>MyBus Connect — බස් මාර්ග සහ වේලාවන්</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="MyBus Connect මුල් පිටුව">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>MyBus <strong>Connect</strong></span>
+      </a>
+      <button class="install-button" id="install-button" type="button" hidden>App එක Install කරන්න</button>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="live-dot"></span> ඔබේ ගමනට නිවැරදි මාර්ගය</p>
+          <h1>ගමනාන්තය සොයන්න.<br><span>ගමන සැලසුම් කරන්න.</span></h1>
+          <p class="intro-description">බස් මාර්ග සහ ලබාදී ඇති පිටත්වීම් වේලාවන් එකම තැනකින් සොයාගන්න.</p>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <span class="art-sun"></span>
+          <span class="art-road"></span>
+          <span class="art-bus">BUS</span>
+          <span class="art-pin">●</span>
+        </div>
+      </section>
+
+      <section class="search-panel" aria-label="බස් සොයන්න">
+        <div class="search-heading">
+          <div>
+            <p class="eyebrow">මාර්ග සෙවීම</p>
+            <h2>ඔබ යන්නේ කොහේද?</h2>
+          </div>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+        </div>
+        <div class="search-fields">
+          <label class="search-field">
+            <span class="field-dot origin-dot" aria-hidden="true"></span>
+            <span class="field-copy">
+              <span class="field-label">පිටත්වන ස්ථානය</span>
+              <input id="from-input" type="search" placeholder="උදා: කොළඹ" autocomplete="off">
+            </span>
+          </label>
+          <span class="field-connector" aria-hidden="true"></span>
+          <label class="search-field">
+            <span class="field-dot destination-dot" aria-hidden="true"></span>
+            <span class="field-copy">
+              <span class="field-label">ගමනාන්තය</span>
+              <input id="to-input" type="search" placeholder="උදා: මාතර" autocomplete="off">
+            </span>
+          </label>
+          <label class="keyword-field">
+            <span class="keyword-icon" aria-hidden="true">⌕</span>
+            <input id="keyword-input" type="search" placeholder="මාර්ග අංකය හෝ බස් නම" autocomplete="off">
+          </label>
+        </div>
+        <div class="search-footer">
+          <p><span class="info-icon" aria-hidden="true">i</span> සිංහල හෝ ඉංග්‍රීසි අකුරින් සොයන්න</p>
+          <button id="clear-button" class="clear-button" type="button">මකන්න <span aria-hidden="true">×</span></button>
+        </div>
+      </section>
+
+      <section class="data-notice" aria-label="දත්ත පිළිබඳ දැනුම්දීම">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <p><strong>දත්ත තහවුරු කරගන්න.</strong> මෙහි වේලාවන් සහ මාර්ග පරිශීලකයා ලබාදුන් ලේඛනයෙන් ලබාගත් ඒවා වන අතර, සජීවී හෝ නිල තහවුරු කළ තොරතුරු නොවේ. ගමනට පෙර බස් සේවාවෙන් නැවත විමසන්න.</p>
+      </section>
+
+      <section class="results-section" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">ඔබගේ සෙවුම</p>
+            <h2 id="results-title">බස් මාර්ග <span id="results-count">—</span></h2>
+          </div>
+          <label class="sort-control">
+            <span>පෙළගැස්ම</span>
+            <select id="sort-select" aria-label="ප්‍රතිඵල පෙළගස්වන්න">
+              <option value="route">ගමන් මාර්ගය</option>
+              <option value="id">බස් අංකය</option>
+            </select>
+          </label>
+        </div>
+        <p class="coverage-note" id="coverage-note" hidden></p>
+        <div class="route-list" id="route-list" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h3>ගැළපෙන බස් මාර්ගයක් හමු වුණේ නැහැ</h3>
+          <p>වෙනත් නගරයක් හෝ මාර්ග අංකයක් යොදා නැවත සොයන්න.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="./">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>MyBus <strong>Connect</strong></span>
+      </a>
+      <p>දත්ත අසම්පූර්ණ හෝ වෙනස් විය හැකිය. නිල කාලසටහන තහවුරු කරගන්න.</p>
+      <span class="footer-country">ශ්‍රී ලංකාව <span aria-hidden="true">·</span> SL</span>
+    </footer>
+
+    <dialog id="route-dialog" class="route-dialog">
+      <div class="dialog-top">
+        <span class="dialog-label">මාර්ග විස්තර</span>
+        <button id="dialog-close" class="dialog-close" type="button" aria-label="වසන්න">×</button>
+      </div>
+      <div id="dialog-content"></div>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
